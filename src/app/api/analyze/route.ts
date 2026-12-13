@@ -207,7 +207,7 @@ function parseJsonResponse(text: string): unknown {
     const end = cleaned.lastIndexOf("}");
 
     if (start === -1 || end <= start) {
-      throw new Error("The AI returned invalid JSON.");
+      throw new SyntaxError("The AI returned invalid JSON.");
     }
 
     return JSON.parse(cleaned.slice(start, end + 1));
@@ -426,15 +426,42 @@ CLIENT REQUEST (JSON-encoded source text):
 ${JSON.stringify(source)}
 `;
 
-    const response = await generateWithRetry(prompt);
-    const responseText = response.text;
+    let analysis: Analysis | undefined;
 
-    if (!responseText) {
-      throw new Error("The AI returned an empty response.");
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const retryPrompt =
+        attempt === 1
+          ? prompt
+          : `${prompt}
+
+IMPORTANT: Your previous response was not valid JSON.
+Return a fresh, complete, syntactically valid JSON object.
+Use double quotes for all property names and string values.
+Do not include trailing commas, comments, or Markdown fences.`;
+
+      const response = await generateWithRetry(retryPrompt);
+      const responseText = response.text;
+
+      if (!responseText) {
+        throw new Error("The AI returned an empty response.");
+      }
+
+      try {
+        const parsed = parseJsonResponse(responseText);
+        analysis = validateAnalysis(parsed, source);
+        break;
+      } catch (error) {
+        if (!(error instanceof SyntaxError) || attempt === 2) {
+          throw error;
+        }
+
+        console.warn("Gemini returned malformed JSON. Retrying once.");
+      }
     }
 
-    const parsed = parseJsonResponse(responseText);
-    const analysis = validateAnalysis(parsed, source);
+    if (!analysis) {
+      throw new Error("The AI could not produce a valid analysis.");
+    }
 
     return jsonResponse({
       success: true,

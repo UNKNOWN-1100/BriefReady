@@ -144,7 +144,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-8 text-gray-600 sm:text-lg">
-            Clients don't always know how to explain what they want.
+            Clients don&apos;t always know how to explain what they want.
             BriefReady helps freelancers and teams understand the request,
             find missing details and prepare a proper project brief before work begins.
           </p>
@@ -175,7 +175,7 @@ export default function Home() {
 
           <div className="p-6 sm:p-8">
             <label htmlFor="request" className="mb-3 block text-sm font-semibold">
-              Client's project request
+              Client&apos;s project request
             </label>
 
             <textarea
@@ -295,7 +295,7 @@ export default function Home() {
                       <p className="font-semibold">{item.requirement}</p>
                       <p className="mt-2 text-xs text-gray-500">Evidence from original request</p>
                       <blockquote className="mt-1 border-l-2 border-[#65916c] pl-3 text-sm italic text-gray-600">
-                        "{item.evidence}"
+                        &quot;{item.evidence}&quot;
                       </blockquote>
                     </div>
                   ))}
@@ -315,7 +315,7 @@ export default function Home() {
                 <div className="space-y-4">
                   {analysis.unclear.map((item, index) => (
                     <div key={index} className="rounded-xl border border-amber-100 bg-amber-50/50 p-4">
-                      <p className="font-semibold text-amber-800">"{item.phrase}"</p>
+                      <p className="font-semibold text-amber-800">&quot;{item.phrase}&quot;</p>
                       <p className="mt-2 text-sm text-gray-600">{item.reason}</p>
                       <p className="mt-3 text-sm font-medium">Ask the client:</p>
                       <p className="mt-1 text-sm text-gray-700">{item.question}</p>
@@ -373,7 +373,7 @@ export default function Home() {
                 className="mt-5 w-full rounded-xl border border-[#dfe5dc] bg-[#fcfdfb] p-4 text-sm leading-7 outline-none focus:border-[#4b805a]"
               />
               <p className="mt-2 text-xs text-gray-400">
-                Unknown information should remain marked "To be confirmed".
+                Unknown information should remain marked &quot;To be confirmed&quot;.
               </p>
             </section>
 
